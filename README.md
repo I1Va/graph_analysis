@@ -24,7 +24,7 @@ Each nonblank line lists a node followed by zero or more successors, separated b
 
 ## Output
 
-The program writes the input graph to `graph.dot`. Render it as a PNG with Graphviz.
+The program adds an edge from `Start` to each node with no predecessors and an edge from each node with no successors to `End`. For an empty graph it adds `Start → End`. It writes the resulting graph to `graph.dot`, which you can render as a PNG with Graphviz.
 
 ```sh
 dot -Tpng result/graph.dot -o result/graph.png
@@ -37,4 +37,5 @@ dot -Tpng result/graph.dot -o result/graph.png
 `Graph.hpp` stores adjacency lists keyed by the original `int64_t` IDs. Iteration visits numeric IDs in ascending order.
 
 1. `passes::input::read_graph` reads an input stream and returns a graph.
-2. `passes::output::to_dot` turns the successor lists into a DOT string.
+2. `passes::modification::add_start_and_end` takes the graph and returns it with the boundary nodes and edges.
+3. `passes::output::to_dot` turns the successor lists into a DOT string.

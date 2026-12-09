@@ -5,6 +5,7 @@ add_executable(graph_analysis
     main.cpp
     Cli.cpp
     passes/ReadGraph.cpp
+    passes/AddStartEnd.cpp
     passes/Render.cpp
 )
 target_include_directories(graph_analysis PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
