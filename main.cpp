@@ -11,12 +11,14 @@ int main(int argc, char* argv[]) {
         }
         const auto order = passes::analysis::topological_sort(graph);
         const auto dominators = passes::analysis::dominator_tree(graph, order);
+        const auto postdominators = passes::analysis::postdominator_tree(graph, order);
 
         return Report{
             passes::output::format_topological_order(order),
             {
                 {"graph.dot", passes::output::to_dot(graph.successors(), "Graph")},
                 {"dominators.dot", passes::output::to_dot(dominators, "Dominators")},
+                {"postdominators.dot", passes::output::to_dot(postdominators, "Postdominators")},
             },
         };
     });

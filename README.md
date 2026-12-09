@@ -30,6 +30,8 @@ The terminal shows a topological order, with every node appearing before its suc
 
 `dominators.dot` contains the dominator tree rooted at `Start`. Each edge goes from an immediate dominator to the node it directly dominates.
 
+`postdominators.dot` contains the postdominator tree rooted at `End`. Each edge goes from an immediate postdominator to its child in the tree.
+
 ```sh
 dot -Tpng result/graph.dot -o result/graph.png
 ```
@@ -45,4 +47,5 @@ dot -Tpng result/graph.dot -o result/graph.png
 3. `passes::analysis::is_acyclic` checks for directed cycles using iterative depth-first search.
 4. `passes::analysis::topological_sort` takes an acyclic graph and returns the reverse finish order from iterative depth-first search.
 5. `passes::analysis::dominator_tree` visits nodes in topological order and finds each immediate dominator as the nearest common ancestor of its predecessors in the tree.
-6. `passes::output` formats the graph and its dominator tree as DOT and the topological order as text.
+6. `passes::analysis::postdominator_tree` uses the same algorithm with the edges and topological order reversed.
+7. `passes::output` formats the graph and both trees as DOT and the topological order as text.

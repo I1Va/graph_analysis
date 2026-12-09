@@ -25,9 +25,7 @@ Node common_ancestor(Node left, Node right,
     return left;
 }
 
-}  // namespace
-
-Adjacency dominator_tree(const Graph& graph, const TopologicalOrder& order) {
+Adjacency build_tree(const Adjacency& predecessors, const TopologicalOrder& order) {
     Adjacency tree;
     std::unordered_map<Node, TreePosition> positions;
     tree.reserve(order.size());
@@ -39,7 +37,7 @@ Adjacency dominator_tree(const Graph& graph, const TopologicalOrder& order) {
 
     for (std::size_t pos = 1; pos < order.size(); ++pos) {
         const Node node = order[pos];
-        const auto& incoming = graph.predecessors().at(node);
+        const auto& incoming = predecessors.at(node);
         Node dominator = incoming.front();
 
         // All predecessors already have a place in the tree.
@@ -53,6 +51,17 @@ Adjacency dominator_tree(const Graph& graph, const TopologicalOrder& order) {
     }
 
     return tree;
+}
+
+}  // namespace
+
+Adjacency dominator_tree(const Graph& graph, const TopologicalOrder& order) {
+    return build_tree(graph.predecessors(), order);
+}
+
+Adjacency postdominator_tree(const Graph& graph, const TopologicalOrder& order) {
+    const TopologicalOrder reverse_order(order.rbegin(), order.rend());
+    return build_tree(graph.successors(), reverse_order);
 }
 
 }  // namespace passes::analysis
