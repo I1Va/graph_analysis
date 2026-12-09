@@ -26,7 +26,7 @@ Each nonblank line lists a node followed by zero or more successors, separated b
 
 The program adds an edge from `Start` to each node with no predecessors and an edge from each node with no successors to `End`. For an empty graph it adds `Start → End`. It writes the resulting graph to `graph.dot`, which you can render as a PNG with Graphviz.
 
-If the graph contains a directed cycle, the program exits with code `1` before writing any output files.
+The terminal shows a topological order, with every node appearing before its successors. If the graph contains a directed cycle, the program exits with code `1` before writing any output files.
 
 ```sh
 dot -Tpng result/graph.dot -o result/graph.png
@@ -41,4 +41,5 @@ dot -Tpng result/graph.dot -o result/graph.png
 1. `passes::input::read_graph` reads an input stream and returns a graph.
 2. `passes::modification::add_start_and_end` takes the graph and returns it with the boundary nodes and edges.
 3. `passes::analysis::is_acyclic` checks for directed cycles using iterative depth-first search.
-4. `passes::output::to_dot` turns the successor lists into a DOT string.
+4. `passes::analysis::topological_sort` takes an acyclic graph and returns the reverse finish order from iterative depth-first search.
+5. `passes::output` formats the graph as DOT and the topological order as text.

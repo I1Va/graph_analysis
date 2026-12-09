@@ -9,8 +9,10 @@ int main(int argc, char* argv[]) {
         if (!passes::analysis::is_acyclic(graph)) {
             throw std::runtime_error("Graph contains a directed cycle");
         }
+        const auto order = passes::analysis::topological_sort(graph);
 
         return Report{
+            passes::output::format_topological_order(order),
             {
                 {"graph.dot", passes::output::to_dot(graph.successors(), "Graph")},
             },

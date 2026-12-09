@@ -42,4 +42,14 @@ std::string to_dot(const Adjacency& adjacency, const std::string& graph_name) {
     return output.str();
 }
 
+std::string format_topological_order(const analysis::TopologicalOrder& order) {
+    std::ostringstream output;
+    output << "Topological order:";
+    for (const Node node : order) {
+        write_node_label(output << ' ', node);
+    }
+    output << '\n';
+    return output.str();
+}
+
 }  // namespace passes::output

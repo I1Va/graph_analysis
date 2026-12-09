@@ -4,6 +4,7 @@
 
 #include <iosfwd>
 #include <string>
+#include <vector>
 
 namespace passes::input {
 
@@ -19,12 +20,18 @@ Graph add_start_and_end(Graph graph);
 
 namespace passes::analysis {
 
+using TopologicalOrder = std::vector<Node>;
+
 bool is_acyclic(const Graph& graph);
+
+// Requires a directed acyclic graph.
+TopologicalOrder topological_sort(const Graph& graph);
 
 }  // namespace passes::analysis
 
 namespace passes::output {
 
 std::string to_dot(const Adjacency& adjacency, const std::string& graph_name);
+std::string format_topological_order(const analysis::TopologicalOrder& order);
 
 }  // namespace passes::output

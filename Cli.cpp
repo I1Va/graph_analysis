@@ -45,6 +45,7 @@ int run_cli(int argc, char* argv[], Report (*run_pipeline)(std::istream&)) {
             }
         }
 
+        std::cout << report.summary;
         return 0;
     } catch (const std::exception& error) {
         std::cerr << "Error: " << error.what() << '\n';

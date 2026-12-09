@@ -10,6 +10,7 @@ struct OutputFile {
 };
 
 struct Report {
+    std::string summary;
     std::vector<OutputFile> files;
 };
 
