@@ -46,6 +46,6 @@ dot -Tpng result/graph.dot -o result/graph.png
 2. `passes::modification::add_start_and_end` takes the graph and returns it with the boundary nodes and edges.
 3. `passes::analysis::is_acyclic` checks for directed cycles using iterative depth-first search.
 4. `passes::analysis::topological_sort` takes an acyclic graph and returns the reverse finish order from iterative depth-first search.
-5. `passes::analysis::dominator_tree` visits nodes in topological order and finds each immediate dominator as the nearest common ancestor of its predecessors in the tree.
+5. `passes::analysis::dominator_tree` visits nodes in topological order and uses binary lifting to find the nearest common ancestor of its predecessors in the tree.
 6. `passes::analysis::postdominator_tree` uses the same algorithm with the edges and topological order reversed.
 7. `passes::output` formats the graph and both trees as DOT and the topological order as text.
