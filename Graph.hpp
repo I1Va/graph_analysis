@@ -1,14 +1,15 @@
 #pragma once
 
+#include <algorithm>
 #include <cstddef>
 #include <cstdint>
-#include <map>
-#include <set>
+#include <unordered_map>
 #include <variant>
+#include <vector>
 
 enum class Boundary { Start, End };
 using Node = std::variant<std::int64_t, Boundary>;
-using Adjacency = std::map<Node, std::set<Node>>;
+using Adjacency = std::unordered_map<Node, std::vector<Node>>;
 
 class Graph {
 public:
@@ -22,8 +23,17 @@ public:
     }
 
     void add_edge(Node from, Node to) {
-        successors_.at(from).insert(to);
-        predecessors_.at(to).insert(from);
+        auto& outgoing = successors_.at(from);
+        auto& incoming = predecessors_.at(to);
+        const bool scan_outgoing = outgoing.size() <= incoming.size();
+        const auto& neighbors = scan_outgoing ? outgoing : incoming;
+        const Node neighbor = scan_outgoing ? to : from;
+        if (std::find(neighbors.begin(), neighbors.end(), neighbor) != neighbors.end()) {
+            return;
+        }
+
+        outgoing.push_back(to);
+        incoming.push_back(from);
     }
 
 private:

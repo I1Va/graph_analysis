@@ -26,6 +26,8 @@ Each nonblank line lists a node followed by zero or more successors, separated b
 
 The program adds an edge from `Start` to each node with no predecessors and an edge from each node with no successors to `End`. For an empty graph it adds `Start → End`. It writes the resulting graph to `graph.dot`, which you can render as a PNG with Graphviz.
 
+If the graph contains a directed cycle, the program exits with code `1` before writing any output files.
+
 ```sh
 dot -Tpng result/graph.dot -o result/graph.png
 ```
@@ -34,8 +36,9 @@ dot -Tpng result/graph.dot -o result/graph.png
 
 `main.cpp` declares the pipeline and output filename. `Cli.cpp` parses arguments, opens the input, and writes the output.
 
-`Graph.hpp` stores adjacency lists keyed by the original `int64_t` IDs. Iteration visits numeric IDs in ascending order.
+`Graph.hpp` stores adjacency lists as vectors in hash maps keyed by node ID. The DOT renderer sorts node IDs for reproducible output.
 
 1. `passes::input::read_graph` reads an input stream and returns a graph.
 2. `passes::modification::add_start_and_end` takes the graph and returns it with the boundary nodes and edges.
-3. `passes::output::to_dot` turns the successor lists into a DOT string.
+3. `passes::analysis::is_acyclic` checks for directed cycles using iterative depth-first search.
+4. `passes::output::to_dot` turns the successor lists into a DOT string.
