@@ -10,11 +10,13 @@ int main(int argc, char* argv[]) {
             throw std::runtime_error("Graph contains a directed cycle");
         }
         const auto order = passes::analysis::topological_sort(graph);
+        const auto dominators = passes::analysis::dominator_tree(graph, order);
 
         return Report{
             passes::output::format_topological_order(order),
             {
                 {"graph.dot", passes::output::to_dot(graph.successors(), "Graph")},
+                {"dominators.dot", passes::output::to_dot(dominators, "Dominators")},
             },
         };
     });

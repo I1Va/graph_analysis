@@ -8,6 +8,7 @@ add_executable(graph_analysis
     passes/AddStartEnd.cpp
     passes/Acyclicity.cpp
     passes/TopologicalSort.cpp
+    passes/Dominance.cpp
     passes/Render.cpp
 )
 target_include_directories(graph_analysis PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})

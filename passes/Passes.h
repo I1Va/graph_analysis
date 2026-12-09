@@ -27,6 +27,9 @@ bool is_acyclic(const Graph& graph);
 // Requires a directed acyclic graph.
 TopologicalOrder topological_sort(const Graph& graph);
 
+// Requires the augmented DAG and its topological order, starting at Start.
+Adjacency dominator_tree(const Graph& graph, const TopologicalOrder& order);
+
 }  // namespace passes::analysis
 
 namespace passes::output {

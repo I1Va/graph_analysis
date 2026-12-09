@@ -10,7 +10,7 @@ cmake --build build
 ./build/graph_analysis example.txt result
 ```
 
-The optional last argument sets the output directory. It defaults to the current directory. Rerunning the program overwrites the existing output file.
+The optional last argument sets the output directory. It defaults to the current directory. Rerunning the program overwrites the existing output files.
 
 ## Input format
 
@@ -28,13 +28,15 @@ The program adds an edge from `Start` to each node with no predecessors and an e
 
 The terminal shows a topological order, with every node appearing before its successors. If the graph contains a directed cycle, the program exits with code `1` before writing any output files.
 
+`dominators.dot` contains the dominator tree rooted at `Start`. Each edge goes from an immediate dominator to the node it directly dominates.
+
 ```sh
 dot -Tpng result/graph.dot -o result/graph.png
 ```
 
 ## Project structure
 
-`main.cpp` declares the pipeline and output filename. `Cli.cpp` parses arguments, opens the input, and writes the output.
+`main.cpp` declares the pipeline and output filenames. `Cli.cpp` parses arguments, opens the input, and writes the output.
 
 `Graph.hpp` stores adjacency lists as vectors in hash maps keyed by node ID. The DOT renderer sorts node IDs for reproducible output.
 
@@ -42,4 +44,5 @@ dot -Tpng result/graph.dot -o result/graph.png
 2. `passes::modification::add_start_and_end` takes the graph and returns it with the boundary nodes and edges.
 3. `passes::analysis::is_acyclic` checks for directed cycles using iterative depth-first search.
 4. `passes::analysis::topological_sort` takes an acyclic graph and returns the reverse finish order from iterative depth-first search.
-5. `passes::output` formats the graph as DOT and the topological order as text.
+5. `passes::analysis::dominator_tree` visits nodes in topological order and finds each immediate dominator as the nearest common ancestor of its predecessors in the tree.
+6. `passes::output` formats the graph and its dominator tree as DOT and the topological order as text.
